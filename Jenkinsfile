@@ -48,7 +48,7 @@ pipeline {
 
     post {
         success {
-            echo 'Pelanggan Service CI Automation SUCCESS!'
+            echo 'Pelanggan Service Automatic Trigger SUCCESS!'
         }
 
         failure {
@@ -60,3 +60,4 @@ pipeline {
         }
     }
 }
+
