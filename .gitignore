@@ -1,0 +1,30 @@
+target/
+.idea/
+.vscode/
+.agents/
+*.iml
+
+# Security
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# Database and logs
+*.db
+*.mv.db
+*.trace.db
+*.log
+data/
+data_backup/
+auth-data/
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+
+# Backup
+*.jar
+*.bak
