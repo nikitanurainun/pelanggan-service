@@ -44,11 +44,25 @@ pipeline {
                 bat 'mvnw.cmd package -DskipTests'
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                echo 'Membuat Docker Image Pelanggan Service'
+                bat 'docker build -t abl-cicd/pelanggan-service:latest .'
+            }
+        }
+
+        stage('Docker Image Verification') {
+            steps {
+                echo 'Memeriksa Docker Image Pelanggan Service'
+                bat 'docker image inspect abl-cicd/pelanggan-service:latest --format "{{.Id}}"'
+            }
+        }
     }
 
     post {
         success {
-            echo 'Pelanggan Service Automatic Trigger SUCCESS!'
+            echo 'Pelanggan Service CI and Docker Build SUCCESS!'
         }
 
         failure {
@@ -60,4 +74,3 @@ pipeline {
         }
     }
 }
-
